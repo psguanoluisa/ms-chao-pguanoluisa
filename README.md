@@ -1,17 +1,22 @@
-# Servicio hola pguanoluisa
+# Proyecto hola pguanoluisa
 
-Servicio HTTP mínimo escrito en Python que responde `hola pguanoluisa proyecto` a las solicitudes GET.
+Al ejecutar el programa, imprime:
 
-## Iniciar
-
-Requiere Python 3. Ejecuta desde esta carpeta:
-
-```powershell
-python app.py
+```text
+hola proyecto pguanoluisa
 ```
 
-El servicio escucha en el puerto `8000`. Puedes probarlo con:
+## Ejecutar con Python
 
 ```powershell
-curl http://localhost:8000
+python main.py
+```
+
+## Crear y ejecutar la imagen Docker
+
+Desde esta carpeta:
+
+```powershell
+docker build -t ms-chao-pguanoluisa .
+docker run --rm ms-chao-pguanoluisa
 ```
