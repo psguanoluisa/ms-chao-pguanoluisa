@@ -1,10 +1,23 @@
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+PORT = int(os.environ.get("PORT", "8000"))
 
 
-class ChaoHandler(BaseHTTPRequestHandler):
+class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
-        body = b"chao"
-        self.send_response(200)
+        path = urlsplit(self.path).path
+        if path == "/chao":
+            self.responder(200, "chao")
+        elif path == "/live":
+            self.responder(200, "ok")
+        else:
+            self.responder(404, "no encontrado")
+
+    def responder(self, code, texto):
+        body = texto.encode("utf-8")
+        self.send_response(code)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -12,8 +25,8 @@ class ChaoHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("0.0.0.0", 8000), ChaoHandler)
-    print("Servicio disponible en http://localhost:8000")
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
+    print(f"Servicio ms-chao disponible en http://0.0.0.0:{PORT}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
